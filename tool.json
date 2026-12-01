@@ -1,16 +1,42 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "expensereceipt",
+  "title": "Expense Receipt",
+  "description": "Search Canadian federal travel and hospitality disclosures by official, institution, destination or reference and compare reported expense totals.",
+  "category": "explorers",
+  "tags": [
+    "expenses",
+    "federal government",
+    "travel",
+    "hospitality",
+    "disclosures"
+  ],
+  "icon": "receipt-text",
+  "url": "/expensereceipt/",
+  "source": "https://github.com/jsdyer/expensereceipt",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Treasury Board of Canada Secretariat proactive disclosures of federal travel and hospitality expenses.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "url": "https://coolcode.ca/expensereceipt/data/status.json",
+        "label": "Federal expense disclosures checked",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "expense records"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Federal travel and hospitality spending by institution"
   }
 }

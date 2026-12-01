@@ -1,0 +1,11 @@
+{
+  "first_year": 2003,
+  "sources": {
+    "travel": {"label": "Travel", "package": "009f9a49-c2d9-4d29-a6d4-1a228da335ce", "filename": "travelq.csv"},
+    "hospitality": {"label": "Hospitality", "package": "b9f51ef4-4605-4ef2-8231-62a2edda1b54", "filename": "hospitalityq.csv"}
+  },
+  "presets": [
+    {"slug": "atlantic-agency-travel-2025", "title": "Atlantic Canada Opportunities Agency travel expenses in 2025", "year": 2025, "kind": "travel", "org": "acoa-apeca"},
+    {"slug": "global-affairs-hospitality-2025", "title": "Global Affairs Canada hospitality expenses in 2025", "year": 2025, "kind": "hospitality", "org": "dfatd-maecd"}
+  ]
+}

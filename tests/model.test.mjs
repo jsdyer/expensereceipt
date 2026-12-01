@@ -1,21 +1,18 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
-});
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {recordURL, search, totals} from '../web/model.mjs'
+const rows = [
+  {org:'df',ref:'V/99',start:'2025-02-02',name:'René Dufour',purpose:'Meeting',place:'Québec',role:'Minister',cents:-250},
+  {org:'ag',ref:'N-1',start:'2025-01-15',name:'Emily Wu',purpose:'Inspection',place:'Halifax',cents:null},
+  {org:'ag',ref:'N-2',start:'2025-01-10',name:'Émilie Lu',purpose:'Site visit',place:'Halifax',cents:0}
+]
+const orgs = {ag:'New department',df:'Federal affairs'}
+test('search handles accents, multi-word input, institution restrictions and new departments', () => {
+  assert.deepEqual(search(rows,{query:'quebec Rene',org:'df',sort:'date'},orgs),[rows[0]])
+  assert.deepEqual(search(rows,{query:'department Halifax',org:'ag',sort:'amount'},orgs),[rows[2],rows[1]])
+  assert.equal(search(rows,{query:'Federal',org:'ag',sort:'date'},orgs).length,0)
+})
+test('null is excluded, zeros and negative credits contribute, official reference encoded', () => {
+  assert.deepEqual(totals(rows),{cents:-250,priced:2})
+  assert.equal(recordURL('travel',rows[0]),'https://search.open.canada.ca/travel/record/df,V%2F99')
+})
