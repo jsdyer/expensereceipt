@@ -1,11 +1,81 @@
 {
   "first_year": 2003,
   "sources": {
-    "travel": {"label": "Travel", "package": "009f9a49-c2d9-4d29-a6d4-1a228da335ce", "filename": "travelq.csv"},
-    "hospitality": {"label": "Hospitality", "package": "b9f51ef4-4605-4ef2-8231-62a2edda1b54", "filename": "hospitalityq.csv"}
+    "travel": {
+      "label": "Travel",
+      "package": "009f9a49-c2d9-4d29-a6d4-1a228da335ce",
+      "filename": "travelq.csv"
+    },
+    "hospitality": {
+      "label": "Hospitality",
+      "package": "b9f51ef4-4605-4ef2-8231-62a2edda1b54",
+      "filename": "hospitalityq.csv"
+    }
   },
   "presets": [
-    {"slug": "atlantic-agency-travel-2025", "title": "Atlantic Canada Opportunities Agency travel expenses in 2025", "year": 2025, "kind": "travel", "org": "acoa-apeca"},
-    {"slug": "global-affairs-hospitality-2025", "title": "Global Affairs Canada hospitality expenses in 2025", "year": 2025, "kind": "hospitality", "org": "dfatd-maecd"}
+    {
+      "slug": "space-agency-travel-2025",
+      "title": "Canadian Space Agency travel expenses in 2025",
+      "year": 2025,
+      "kind": "travel",
+      "org": "csa-asc",
+      "featured": true
+    },
+    {
+      "slug": "space-agency-hospitality-2025",
+      "title": "Canadian Space Agency hospitality expenses in 2025",
+      "year": 2025,
+      "kind": "hospitality",
+      "org": "csa-asc",
+      "featured": false
+    },
+    {
+      "slug": "global-affairs-travel-2025",
+      "title": "Global Affairs Canada travel expenses in 2025",
+      "year": 2025,
+      "kind": "travel",
+      "org": "dfatd-maecd",
+      "featured": false
+    },
+    {
+      "slug": "global-affairs-hospitality-2025",
+      "title": "Global Affairs Canada hospitality expenses in 2025",
+      "year": 2025,
+      "kind": "hospitality",
+      "org": "dfatd-maecd",
+      "featured": true
+    },
+    {
+      "slug": "atlantic-agency-travel-2025",
+      "title": "Atlantic Canada Opportunities Agency travel expenses in 2025",
+      "year": 2025,
+      "kind": "travel",
+      "org": "acoa-apeca",
+      "featured": true
+    },
+    {
+      "slug": "atlantic-agency-hospitality-2025",
+      "title": "Atlantic Canada Opportunities Agency hospitality expenses in 2025",
+      "year": 2025,
+      "kind": "hospitality",
+      "org": "acoa-apeca",
+      "featured": false
+    },
+    {
+      "slug": "parks-canada-travel-2025",
+      "title": "Parks Canada travel expenses in 2025",
+      "year": 2025,
+      "kind": "travel",
+      "org": "pc",
+      "featured": false
+    },
+    {
+      "slug": "parks-canada-hospitality-2025",
+      "title": "Parks Canada hospitality expenses in 2025",
+      "year": 2025,
+      "kind": "hospitality",
+      "org": "pc",
+      "featured": true
+    }
   ]
 }

@@ -31,9 +31,29 @@ if __name__ == "__main__":
                 page.on("pageerror",lambda exc:errors.append(str(exc)))
                 page.goto(url)
                 expect(page.locator("#status")).to_contain_text("matching records")
+                page.screenshot(path=str(shots / "first.png"))
                 page.locator("#more").click()
                 expect(page.locator("details")).to_have_count(60)
                 page.screenshot(path=str(shots / "desktop.png"))
+                examples = page.locator(".example")
+                assert examples.count() >= 4
+                for i in range(examples.count()):
+                    page.goto(url)
+                    advertised = examples.nth(i).locator("b").inner_text()
+                    examples.nth(i).click()
+                    opened = page.locator("#list details[open]")
+                    expect(opened.locator("summary span")).to_have_text(advertised)
+                    assert "search.open.canada.ca/" in opened.locator("a").first.get_attribute("href")
+                    if page.locator("#kind").input_value() == "travel":
+                        expect(opened.locator(".breakdown dd")).to_have_count(5)
+                    else:
+                        expect(opened).to_contain_text("Attendees")
+                    opened.locator("a").last.click()
+                    expect(page.locator("#status")).to_contain_text("1 matching record ·")
+                    expect(page.locator("#list details[open] summary span")).to_have_text(advertised)
+                page.locator("#reset").click()
+                expect(page.locator("#query")).to_have_value("")
+                expect(page.locator("#status")).to_contain_text("matching records")
                 page.goto(url + "results/global-affairs-hospitality-2025/")
                 page.get_by_text("Search all matching records").click()
                 expect(page.locator("#kind")).to_have_value("hospitality")
@@ -49,6 +69,17 @@ if __name__ == "__main__":
                 expect(page.locator("#status")).to_contain_text("matching records")
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(shots / "mobile.png"))
+                page.fill("#query","private typed search")
+                assert "private" not in page.url
+                page.set_viewport_size({"width":320,"height":800})
+                page.goto(url)
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator(".example").first.click()
+                expect(page.locator("#list details[open]")).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.screenshot(path=str(shots / "example.png"))
+                page.goto(url + "results/space-agency-travel-2025/")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
         finally:

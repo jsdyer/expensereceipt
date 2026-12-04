@@ -64,6 +64,8 @@ def build(root=ROOT):
         pages.append(BASE + path)
 
     cards = []
+    examples = []
+    presets = {(p["org"],p["year"],p["kind"]):p for p in cfg["presets"]}
     seen = set()
     for p in cfg["presets"]:
         slug, kind, year, org = (p[k] for k in ("slug", "kind", "year", "org"))
@@ -80,8 +82,24 @@ def build(root=ROOT):
         desc = f'{institution} disclosed {len(group):,} {kind} records with start dates in {year}. The {len(priced):,} records with a reported total add up to {amount(total)} CAD.'
         largest = ''.join(f'<tr><td>{escape(r["start"])}</td><td>{link(record_url(kind,r), r["purpose"] or r["ref"])}<small>{escape(r["name"])} · {escape(r["place"])}</small></td><td class="money">{amount(r["cents"])}</td></tr>' for r in priced[:5])
         href = "../../?" + urlencode({"kind": kind, "year": year, "org": org})
+        other = presets.get((org,year,"hospitality" if kind == "travel" else "travel"))
+        related = '<p>Also explore ' + link("../" + other["slug"] + "/",other["title"]) + '.</p>' if other else ""
+        ranked = href + "&sort=amount&open=first#records"
+        if p.get("featured") and priced:
+            row = priced[0]
+            place = row["place"] or row["purpose"] or row["ref"]
+            # Correct the province spelling on the card only. The disclosure preserves the source.
+            place = place.replace("British Coumbia","British Columbia")
+            prompt = "See the trip costs" if kind == "travel" else "See event details"
+            examples.append(
+                f'<article><a class="example" href="{escape(ranked.replace("../../?", "./?"))}">'
+                f'<small>{year} · {escape(kind.title())}</small><strong>{escape(place)}</strong>'
+                f'<span>{escape(institution)}</span><b>{amount(row["cents"])}</b>{prompt} →</a>'
+                f'<div>{link("./results/"+slug+"/", "Annual summary")} · {link(record_url(kind,row), "Source ↗")}</div></article>'
+            )
         body = (f'<a class="back" href="../">← All expense summaries</a><h1>{escape(p["title"])}</h1><p class="intro">{escape(desc)}</p>'
                 f'<p>These figures cover individual disclosures dated by the start of the trip or event. Institutions can revise their records. Amounts are in Canadian dollars.</p>'
+                f'<p>{link(ranked, "Open the largest disclosure and its details →")}</p>{related}'
                 f'<h2>Largest reported totals</h2><table><thead><tr><th>Start date</th><th>Official disclosure</th><th>Reported total</th></tr></thead><tbody>{largest}</tbody></table>'
                 f'<p class="action">{link(href,"Search all matching records →")}</p>')
         save("results/" + slug + "/", p["title"], desc, body)
@@ -90,6 +108,8 @@ def build(root=ROOT):
     save("results/", "Federal travel and hospitality spending by institution", "Explore federal expense summaries with reported amounts and links to the original disclosures.",
          '<a class="back" href="../">← Expense Receipt</a><h1>Federal expense summaries</h1><p class="intro">See how an institution’s reported expenses add up, then open the disclosures behind the figures.</p>' + cards_html)
     form = (root / "scripts/explorer.html").read_text()
+    form = form.replace("{{editions}}", escape(dates))
+    form = form.replace("{{examples}}", "".join(examples) or link("./results/", "Browse annual summaries"))
     form = form.replace("{{count}}", f'{status["count"]:,}').replace("{{first_year}}", str(index["first_year"]))
     save("", "Search Canadian federal travel and hospitality expenses", tool["description"], form + '<section><h2>From the disclosures</h2>' + cards_html.replace('href="./', 'href="./results/') + '</section>', app=True)
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

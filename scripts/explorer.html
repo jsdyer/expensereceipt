@@ -1,11 +1,16 @@
 <h1>Federal expense search</h1>
-<p class="intro">Look up a federal official’s travel or hospitality, see the reported cost and open the original disclosure.</p>
+<p class="intro">What did a federal trip cost? Who supplied an event, and how many people attended? Open a disclosure to see the details and check the government record.</p>
 <p class="commit" data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
-<section class="filters" aria-label="Filter disclosures"><div class="fields">
+<section id="examples" aria-labelledby="examples-title"><h2 id="examples-title">Start with a disclosure</h2>
+<p>Each example opens the largest reported amount for that institution, expense type and start year. All amounts are Canadian dollars.</p>
+<div class="examples">{{examples}}</div>
+<small>{{editions}}</small>
+<p><a href="./results/">Compare annual summaries by institution</a> · <a href="#filters">Search your own topic</a></p></section>
+<section class="filters" id="filters" aria-label="Filter disclosures"><h2>Search one year at a time</h2><div class="fields">
 <label>Expense type<select id="kind"><option value="travel">Travel</option><option value="hospitality">Hospitality</option></select></label>
 <label>Start year<select id="year"></select></label>
 <label>Institution<select id="org"><option value="">All institutions</option></select></label>
-<label class="wide">Search records<input type="search" id="query" placeholder="Name, place, purpose or reference" autocomplete="off"></label>
+<label class="wide">Search records<input type="search" id="query" placeholder="Name, place, purpose, vendor or reference" autocomplete="off"></label>
 <label>Sort by<select id="sort"><option value="date">Newest first</option><option value="amount">Highest amount</option></select></label></div>
-<p>Your search stays in this browser. Each selection loads one year of disclosures. The archive covers {{count}} records with start dates from {{first_year}} onward.</p></section>
-<section aria-labelledby="records"><h2 id="records">Matching disclosures</h2><p id="status" role="status">Loading the selected year…</p><div id="list"></div><button id="more" type="button" hidden>Show more records</button><noscript>Search requires JavaScript. The expense summaries below are available to read.</noscript></section>
+<p>Your search stays in this browser. Each selection loads one year of disclosures. The archive covers {{count}} records with start dates from {{first_year}} onward. Recent years may be incomplete.</p><button id="reset" type="button">Reset search</button></section>
+<section aria-labelledby="records"><h2 id="records" tabindex="-1">Matching disclosures</h2><p id="status" role="status">Loading the selected year…</p><p id="edition"></p><p class="directions"><a href="#filters">Change the search</a> · <a href="#examples">Try another example</a></p><div id="list"></div><button id="more" type="button" hidden>Show more records</button><noscript>Search requires JavaScript. The expense summaries below are available to read.</noscript></section>

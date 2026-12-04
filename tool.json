@@ -1,7 +1,7 @@
 {
   "id": "expensereceipt",
   "title": "Expense Receipt",
-  "description": "Search Canadian federal travel and hospitality disclosures by official, institution, destination or reference and compare reported expense totals.",
+  "description": "Explore Canadian federal travel and hospitality expenses. Open a trip cost breakdown, see event vendors and attendance, or search by official, destination or department.",
   "category": "explorers",
   "tags": [
     "expenses",

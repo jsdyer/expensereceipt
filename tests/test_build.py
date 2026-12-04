@@ -40,7 +40,15 @@ class DisclosureTests(unittest.TestCase):
                 count += expected
         self.assertEqual(count, json.loads((data / "status.json").read_text())["count"])
         urls = [node.text for node in ET.parse(ROOT / "dist/sitemap.xml").findall(".//{*}loc")]
-        self.assertGreaterEqual(len(urls),4)
+        presets = json.loads((ROOT / "config.json").read_text())["presets"]
+        self.assertEqual(len(urls),2+len(presets))
+        home = (ROOT / "dist/index.html").read_text()
+        self.assertEqual(home.count('class="example"'),sum(bool(p.get("featured")) for p in presets))
+        for preset in presets:
+            page = (ROOT / "dist/results" / preset["slug"] / "index.html").read_text()
+            for other in presets:
+                if other["org"] == preset["org"] and other["year"] == preset["year"] and other["kind"] != preset["kind"]:
+                    self.assertIn("../" + other["slug"] + "/",page)
         for url in urls:
             suffix = urlsplit(url).path.removeprefix("/expensereceipt/")
             html = (ROOT / "dist" / suffix / "index.html").read_text()

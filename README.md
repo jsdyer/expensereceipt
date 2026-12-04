@@ -3,8 +3,16 @@
 Search Canadian federal travel and hospitality disclosures by person, role, department, destination, purpose, vendor or reference. Expand a row for its original record, expense breakdown or attendees. All amounts are CAD.
 
 <!-- coolcode:guide -->
-Select travel or hospitality and the trip or event’s start year. Search a name, destination or disclosure reference, or choose an institution to see its records and their reported total. Open a row to verify the costs in the federal disclosure. A single trip can generate multiple disclosures for different officials.
+Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once.
 <!-- /coolcode:guide -->
+
+## Start with a disclosure
+
+The four starting points use 2025 start dates. Each opens the highest reported total in its institution, year and expense type. The cards and annual pages are regenerated from the same files as the explorer. A revised disclosure can change which record appears first. The Haida Gwaii card corrects the spelling of British Columbia. The expanded disclosure retains the published wording.
+
+- [Canadian Space Agency travel](https://coolcode.ca/expensereceipt/?kind=travel&year=2025&org=csa-asc&sort=amount&open=first#records) shows the reported components. Bars compare each positive item with the largest positive item in that disclosure. Missing values and credits remain labelled and have no bar.
+- [Global Affairs hospitality](https://coolcode.ca/expensereceipt/?kind=hospitality&year=2025&org=dfatd-maecd&sort=amount&open=first#records) shows the vendor and the separate employee and guest counts when supplied.
+- [Annual summaries](https://coolcode.ca/expensereceipt/results/) pair travel with hospitality for four institutions. Use the official reference to check each record. An expense total alone does not establish whether a cost was appropriate.
 
 ## Sources and coverage
 
@@ -12,11 +20,11 @@ The Treasury Board of Canada Secretariat publishes the combined [travel CSV](htt
 
 The explorer covers records starting in 2003 or later. Some published dates precede the coverage window. Excluded counts appear in `web/data/index.json`. Years refer to each trip or event’s start. A row is identified by its dataset, institution and source reference. A refresh replaces the previous snapshot to reflect revisions and removals. An extra source row with a whitespace-padded reference and the same name, dates and total is counted once. The index reports how many were consolidated. Other conflicting identifiers fail collection for review. Summaries sum reported totals once per disclosure, rounded to the nearest cent, and include credits. They exclude blank amounts, nil reports and separate annual institution-wide totals. The current year can be incomplete.
 
-The browser loads only the selected annual file. Searches, including names, run locally. Query text typed into the form is never transmitted or saved. Opening an official disclosure visits the government website.
+The browser loads only the selected annual file. Searches, including names, run locally. Query text typed into the form is never transmitted or saved. Opening an official disclosure visits the government website. Each expanded row also offers a link back to that exact disclosure. Opening it sends the public type, year, institution and reference in the URL. Typed searches are not added to that link.
 
 ## Expand or customize
 
-Edit `config.json` to change the inclusive start year or add a saved summary under `presets`. Choose a source kind, year and institution code from `web/data/index.json`, plus a unique lowercase slug and descriptive title. Each nonempty selection produces a permanent result, a link from the directory, and a sitemap entry. All institutions and years remain available in the explorer.
+Edit `config.json` to change the inclusive start year or add a saved summary under `presets`. Choose a source kind, year and institution code from `web/data/index.json`, plus a unique lowercase slug and descriptive title. Set `featured` to `true` to show the largest priced disclosure for that selection on the first screen. Add a second preset with the same institution and year but the other expense type to cross-link the summaries. Each nonempty selection produces a permanent result, a link from the directory, and a sitemap entry. All institutions and years remain available in the explorer.
 
 Run `python3 scripts/refresh.py` to download both official files. This needs no credentials. The collector stages the complete validated snapshots, checks identifiers and verifies every saved summary has matching records. Each dataset’s modified date comes from its CSV response, with its catalogue edition as a fallback. The smaller `data/status.json` reports the actual successful check time and included record count. The weekly **Refresh Expense Receipt** Action also accepts manual dispatch. Its separate allowlisted guard tracks the collector.
 

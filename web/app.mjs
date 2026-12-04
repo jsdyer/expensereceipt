@@ -4,6 +4,7 @@ const kind = byId('kind'), year = byId('year'), org = byId('org'), query = byId(
 const list = byId('list'), more = byId('more'), status = byId('status')
 const fmt = value => value.toLocaleString('en-CA')
 const initial = new URLSearchParams(location.search)
+let openFirst = initial.get('open') === 'first'
 let index, rows = [], filtered = [], loaded = false, version = 0, shown = 0
 
 function el(tag, text) {
@@ -26,11 +27,22 @@ function appendPage() {
     disclosure.append(summary)
     const line = (label, value) => { if (value) disclosure.append(el('p', label + ' · ' + value)) }
     line('Dates', row.end && row.end !== row.start ? row.start + ' to ' + row.end : row.start)
+    line('Official', row.name)
     line('Role', row.role)
     line('Location', row.place)
     if (row.components) {
       const labels = ['Airfare', 'Other transport', 'Lodging', 'Meals', 'Other expenses']
-      line('Reported breakdown', labels.map((label, i) => label + ' ' + money(row.components[i])).join(' · '))
+      const breakdown = el('dl', '')
+      breakdown.className = 'breakdown'
+      const largest = Math.max(0, ...row.components)
+      labels.forEach((label, i) => {
+        const value = row.components[i]
+        const cost = el('dd', money(value))
+        if (value > 0) cost.style.setProperty('--share', (100 * value / largest) + '%')
+        breakdown.append(el('dt', label), cost)
+      })
+      disclosure.append(el('strong','Reported trip costs (CAD)'), breakdown,
+        el('small','Bars compare positive amounts with the largest item on this disclosure. The published total can differ from the sum of the items.'))
     } else {
       line('Vendor', row.vendors)
       line('Attendees', 'Employees ' + (row.attendees[0] || 'unreported') + ' · guests ' + (row.attendees[1] || 'unreported'))
@@ -38,7 +50,10 @@ function appendPage() {
     line('Publisher’s note', row.note)
     const source = el('a', 'Official disclosure · ' + row.ref)
     source.href = recordURL(kind.value, row)
-    disclosure.append(source)
+    const permalink = el('a', 'Link to this disclosure in Expense Receipt')
+    const params = new URLSearchParams({kind:kind.value, year:year.value, org:row.org, ref:row.ref, open:'first'})
+    permalink.href = './?' + params + '#records'
+    disclosure.append(source, el('br',''), permalink)
     list.append(disclosure)
   }
   shown += batch.length
@@ -48,15 +63,28 @@ function appendPage() {
 function render() {
   if (!loaded) return
   filtered = search(rows, {org: org.value, query: query.value, sort: sort.value}, index.orgs)
+  if (openFirst && initial.has('ref')) filtered = filtered.filter(row => row.ref === initial.get('ref'))
+  byId('records').textContent = [index.orgs[org.value] || 'All institutions', year.value, index.sources[kind.value].label].join(' · ')
+  const file = index.sources[kind.value]
+  const source = el('a', file.label + ' source file ↗')
+  source.href = file.url
+  byId('edition').replaceChildren(source, document.createTextNode(' · Updated ' + file.modified.slice(0,10) + '. Totals add the reported amounts for all matching disclosures, including credits. Several officials can report the same trip or event. Open a row for details.'))
   list.replaceChildren()
   shown = 0
   if (!filtered.length) status.textContent = 'No matching disclosures. Try another name, year or institution.'
   else {
     const total = totals(filtered)
-    status.textContent = fmt(filtered.length) + ' matching records · ' + (total.priced ? money(total.cents) + ' CAD in reported totals' : 'No amounts reported') +
+    status.textContent = fmt(filtered.length) + (filtered.length === 1 ? ' matching record · ' : ' matching records · ') + (total.priced ? money(total.cents) + ' CAD in reported totals' : 'No amounts reported') +
       (total.priced !== filtered.length ? ' · ' + fmt(filtered.length - total.priced) + ' without a reported total' : '')
   }
   appendPage()
+  if (openFirst) {
+    const first = list.querySelector('details')
+    if (first) first.open = true
+    openFirst = false
+    byId('records').focus({preventScroll:true})
+    byId('records').scrollIntoView()
+  }
 }
 function years(preferred) {
   const values = Object.keys(index.sources[kind.value].years).sort().reverse()
@@ -68,6 +96,8 @@ async function load() {
   loaded = false
   list.replaceChildren()
   more.hidden = true
+  byId('records').textContent = 'Matching disclosures'
+  byId('edition').replaceChildren()
   status.textContent = 'Loading ' + year.value + ' ' + kind.value + ' disclosures…'
   try {
     const data = await get(kind.value + '-' + year.value + '.json.gz')
@@ -89,7 +119,22 @@ async function start() {
   for (const [id, title] of Object.entries(index.orgs).sort((a, b) => a[1].localeCompare(b[1]))) org.add(new Option(title, id))
   if (Object.hasOwn(index.orgs, initial.get('org'))) org.value = initial.get('org')
   years(initial.get('year'))
-  query.value = initial.get('q') || ''
+  query.value = initial.get('ref') || initial.get('q') || ''
+  if (initial.get('sort') === 'amount') sort.value = 'amount'
+  function edited() {
+    openFirst = false
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash)
+  }
+  for (const field of [kind, year, org, query, sort]) field.addEventListener(field === query ? 'input' : 'change', edited)
+  byId('reset').addEventListener('click', () => {
+    edited()
+    kind.value = 'travel'
+    years()
+    org.value = query.value = ''
+    sort.value = 'date'
+    load()
+    query.focus()
+  })
   kind.addEventListener('change', () => { years(year.value); load() })
   year.addEventListener('change', load)
   org.addEventListener('change', render)
