@@ -25,3 +25,5 @@ h1{margin-top:.25rem}
  .intro{font-size:1rem}input,select{font-size:1rem}
  table{table-layout:fixed}th:first-child{width:22%}th:last-child{width:33%}.money{white-space:normal}
 }
+
+summary .date-warning{color:#773708;background:#fff2d7;font-weight:600;border-left:3px solid #b95e18;padding:.25rem .55rem;width:fit-content}

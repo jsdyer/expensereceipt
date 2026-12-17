@@ -80,6 +80,22 @@ if __name__ == "__main__":
                 page.screenshot(path=str(shots / "example.png"))
                 page.goto(url + "results/space-agency-travel-2025/")
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                # Exercise both date orders even if a later release corrects all reversed dates.
+                trip = dict(org="acoa-apeca", start="2025-03-02", cents=100, components=[100,0,0,0,0])
+                page.route("**/data/travel-2025.json.gz", lambda route: route.fulfill(json=[
+                    dict(trip, ref="A", end="2025-03-01"), dict(trip, ref="B", end="2025-03-03")
+                ]))
+                page.goto(url + "?kind=travel&year=2025")
+                expect(page.locator("#list details")).to_have_count(2)
+                warning = page.locator("summary .date-warning")
+                expect(warning).to_be_visible()
+                expect(warning).to_contain_text("before the start date")
+                warning.click()
+                opened = page.locator("#list details[open]")
+                expect(opened).to_contain_text("Reported start · 2025-03-02")
+                expect(opened).to_contain_text("Reported end · 2025-03-01")
+                assert opened.locator("a").first.get_attribute("href").endswith("/acoa-apeca,A")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
         finally:

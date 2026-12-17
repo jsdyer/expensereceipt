@@ -1,4 +1,4 @@
-import {money, recordURL, search, totals} from './model.mjs'
+import {endBeforeStart, money, recordURL, search, totals} from './model.mjs'
 const byId = id => document.getElementById(id)
 const kind = byId('kind'), year = byId('year'), org = byId('org'), query = byId('query'), sort = byId('sort')
 const list = byId('list'), more = byId('more'), status = byId('status')
@@ -26,7 +26,15 @@ function appendPage() {
       el('small', [row.start, row.name || 'Name unreported', index.orgs[row.org]].join(' · ')))
     disclosure.append(summary)
     const line = (label, value) => { if (value) disclosure.append(el('p', label + ' · ' + value)) }
-    line('Dates', row.end && row.end !== row.start ? row.start + ' to ' + row.end : row.start)
+    if (endBeforeStart(row)) {
+      const warning = el('small', 'Check dates · The reported end date is before the start date.')
+      warning.className = 'date-warning'
+      summary.append(warning)
+      line('Reported start', row.start)
+      line('Reported end', row.end)
+    } else {
+      line('Dates', row.end && row.end !== row.start ? row.start + ' to ' + row.end : row.start)
+    }
     line('Official', row.name)
     line('Role', row.role)
     line('Location', row.place)

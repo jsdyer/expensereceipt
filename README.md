@@ -20,6 +20,8 @@ The Treasury Board of Canada Secretariat publishes the combined [travel CSV](htt
 
 The explorer covers records starting in 2003 or later. Some published dates precede the coverage window. Excluded counts appear in `web/data/index.json`. Years refer to each trip or event’s start. A row is identified by its dataset, institution and source reference. A refresh replaces the previous snapshot to reflect revisions and removals. An extra source row with a whitespace-padded reference and the same name, dates and total is counted once. The index reports how many were consolidated. Other conflicting identifiers fail collection for review. Summaries sum reported totals once per disclosure, rounded to the nearest cent, and include credits. They exclude blank amounts, nil reports and separate annual institution-wide totals. The current year can be incomplete.
 
+If the reported end date comes before the start date, the result shows a warning. Expand it to see the two original dates and check the official disclosure before drawing conclusions about duration. The record stays in its reported start year and still counts toward totals.
+
 The browser loads only the selected annual file. Searches, including names, run locally. Query text typed into the form is never transmitted or saved. Opening an official disclosure visits the government website. Each expanded row also offers a link back to that exact disclosure. Opening it sends the public type, year, institution and reference in the URL. Typed searches are not added to that link.
 
 ## Expand or customize
