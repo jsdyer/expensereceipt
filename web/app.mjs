@@ -1,6 +1,7 @@
-import {endBeforeStart, money, recordURL, search, totals} from './model.mjs'
+import {endBeforeStart, money, recordURL, search, totals} from './model.mjs?v=ticket'
 const byId = id => document.getElementById(id)
 const kind = byId('kind'), year = byId('year'), org = byId('org'), query = byId('query'), sort = byId('sort')
+const amount = byId('amount')
 const list = byId('list'), more = byId('more'), status = byId('status')
 const fmt = value => value.toLocaleString('en-CA')
 const initial = new URLSearchParams(location.search)
@@ -70,21 +71,28 @@ function appendPage() {
 
 function render() {
   if (!loaded) return
-  filtered = search(rows, {org: org.value, query: query.value, sort: sort.value}, index.orgs)
+  filtered = search(rows, {org: org.value, query: query.value, sort: sort.value, amount: amount.value}, index.orgs)
   if (openFirst && initial.has('ref')) filtered = filtered.filter(row => row.ref === initial.get('ref'))
   byId('records').textContent = [index.orgs[org.value] || 'All institutions', year.value, index.sources[kind.value].label].join(' · ')
   const file = index.sources[kind.value]
-  const source = el('a', file.label + ' source file ↗')
+  const source = el('a', file.label + ' source file →')
   source.href = file.url
   byId('edition').replaceChildren(source, document.createTextNode(' · Updated ' + file.modified.slice(0,10) + '. Totals add the reported amounts for all matching disclosures, including credits. Several officials can report the same trip or event. Open a row for details.'))
   list.replaceChildren()
   shown = 0
-  if (!filtered.length) status.textContent = 'No matching disclosures. Try another name, year or institution.'
+  if (!filtered.length) status.textContent = 'No matching disclosures. Try a different search or reset the filters.'
   else {
     const total = totals(filtered)
-    status.textContent = fmt(filtered.length) + (filtered.length === 1 ? ' matching record · ' : ' matching records · ') + (total.priced ? money(total.cents) + ' CAD in reported totals' : 'No amounts reported') +
-      (total.priced !== filtered.length ? ' · ' + fmt(filtered.length - total.priced) + ' without a reported total' : '')
+    const count = fmt(filtered.length) + (filtered.length === 1 ? ' matching record' : ' matching records')
+    const missing = filtered.length - total.priced
+    const separator = el('span', ' · ')
+    separator.className = 'separator'
+    status.replaceChildren(el('span', count), separator,
+      el('strong', total.priced ? money(total.cents) : 'No amounts reported'),
+      el('span', (total.priced ? ' CAD in reported totals' : '') +
+        (missing && total.priced ? ' · ' + fmt(missing) + ' without a reported total' : '')))
   }
+  byId('result-total').textContent = status.textContent
   appendPage()
   if (openFirst) {
     const first = list.querySelector('details')
@@ -105,6 +113,7 @@ async function load() {
   list.replaceChildren()
   more.hidden = true
   byId('records').textContent = 'Matching disclosures'
+  byId('result-total').textContent = ''
   byId('edition').replaceChildren()
   status.textContent = 'Loading ' + year.value + ' ' + kind.value + ' disclosures…'
   try {
@@ -127,18 +136,18 @@ async function start() {
   for (const [id, title] of Object.entries(index.orgs).sort((a, b) => a[1].localeCompare(b[1]))) org.add(new Option(title, id))
   if (Object.hasOwn(index.orgs, initial.get('org'))) org.value = initial.get('org')
   years(initial.get('year'))
-  query.value = initial.get('ref') || initial.get('q') || ''
+  query.value = query.value || initial.get('ref') || initial.get('q') || ''
   if (initial.get('sort') === 'amount') sort.value = 'amount'
   function edited() {
     openFirst = false
     if (location.search) history.replaceState(null, '', location.pathname + location.hash)
   }
-  for (const field of [kind, year, org, query, sort]) field.addEventListener(field === query ? 'input' : 'change', edited)
+  for (const field of [kind, year, org, query, sort, amount]) field.addEventListener(field === query ? 'input' : 'change', edited)
   byId('reset').addEventListener('click', () => {
     edited()
     kind.value = 'travel'
     years()
-    org.value = query.value = ''
+    org.value = query.value = amount.value = ''
     sort.value = 'date'
     load()
     query.focus()
@@ -148,6 +157,14 @@ async function start() {
   org.addEventListener('change', render)
   query.addEventListener('input', render)
   sort.addEventListener('change', render)
+  amount.addEventListener('change', render)
+  query.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && loaded) {
+      event.preventDefault()
+      byId('records').focus({preventScroll:true})
+      byId('records').scrollIntoView()
+    }
+  })
   more.addEventListener('click', appendPage)
   await load()
 }

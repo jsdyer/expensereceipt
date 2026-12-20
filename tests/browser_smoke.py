@@ -69,6 +69,10 @@ if __name__ == "__main__":
                 expect(page.locator("#status")).to_contain_text("matching records")
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(shots / "mobile.png"))
+                assert page.locator("#query").bounding_box()["y"] < 450
+                page.locator("#query").press("Enter")
+                expect(page.locator("#records")).to_be_focused()
+                page.locator(".directions a").first.click()
                 page.fill("#query","private typed search")
                 assert "private" not in page.url
                 page.set_viewport_size({"width":320,"height":800})
@@ -96,6 +100,25 @@ if __name__ == "__main__":
                 expect(opened).to_contain_text("Reported end · 2025-03-01")
                 assert opened.locator("a").first.get_attribute("href").endswith("/acoa-apeca,A")
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                # A missing total, a zero and a credit are three different cases.
+                page.route("**/data/travel-2024.json.gz", lambda route: route.fulfill(json=[
+                    dict(trip, start="2024-01-01", ref=str(i), cents=value)
+                    for i, value in enumerate([None, 0, -321, 99999, 100000])
+                ]))
+                page.goto(url + "?kind=travel&year=2024")
+                expect(page.locator("#status")).to_contain_text("5 matching records")
+                expect(page.locator("#status")).to_contain_text("1 without a reported total")
+                for value, expected in [("blank","No amounts reported"),("zero","$0.00"),
+                                        ("credit","-$3.21"),("1000","$1,000.00")]:
+                    page.select_option("#amount",value)
+                    expect(page.locator("#list details")).to_have_count(1)
+                    expect(page.locator("#status")).to_contain_text(expected)
+                    expect(page.locator("#result-total")).to_contain_text(expected)
+                page.locator(".view").click()
+                expect(page.locator("#records")).to_be_focused()
+                page.click("#reset")
+                expect(page.locator("#amount")).to_have_value("")
+                expect(page.locator("#status")).to_contain_text("matching records")
                 assert not errors, errors
                 browser.close()
         finally:

@@ -55,7 +55,7 @@ def build(root=ROOT):
         prefix = "../" * depth or "./"
         html = shell.replace("{{title}}", escape(title)).replace("{{description}}", escape(description, quote=True))
         html = html.replace("{{prefix}}", prefix).replace("{{body}}", body).replace("{{sources}}", source_note)
-        html = html.replace("{{script}}", f'<script type="module" src="{prefix}app.mjs"></script>' if app else "")
+        html = html.replace("{{script}}", f'<script type="module" src="{prefix}app.mjs?v=ticket"></script>' if app else "")
         page_tool = dict(tool, url=tool["url"] + path, title=title, description=description)
         html = add_search_metadata(html, page_tool, category="ReferenceApplication", datasets=datasets if app else ())
         dest = out / path
@@ -95,7 +95,7 @@ def build(root=ROOT):
                 f'<article><a class="example" href="{escape(ranked.replace("../../?", "./?"))}">'
                 f'<small>{year} · {escape(kind.title())}</small><strong>{escape(place)}</strong>'
                 f'<span>{escape(institution)}</span><b>{amount(row["cents"])}</b>{prompt} →</a>'
-                f'<div>{link("./results/"+slug+"/", "Annual summary")} · {link(record_url(kind,row), "Source ↗")}</div></article>'
+                f'<div>{link("./results/"+slug+"/", "Annual summary")} · {link(record_url(kind,row), "Source →")}</div></article>'
             )
         body = (f'<a class="back" href="../">← All expense summaries</a><h1>{escape(p["title"])}</h1><p class="intro">{escape(desc)}</p>'
                 f'<p>These figures cover individual disclosures dated by the start of the trip or event. Institutions can revise their records. Amounts are in Canadian dollars.</p>'

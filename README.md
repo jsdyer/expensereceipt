@@ -6,6 +6,8 @@ Search Canadian federal travel and hospitality disclosures by person, role, depa
 Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once.
 <!-- /coolcode:guide -->
 
+Choose **Total (CAD)** to set an inclusive dollar threshold, isolate credits (negative totals) or distinguish zero from an unreported amount. The receipt shows the count and total of all matching rows, including those beyond the first page. Press Enter in the search box or choose **View records** to jump to the list. Reset search clears all filters.
+
 ## Start with a disclosure
 
 The four starting points use 2025 start dates. Each opens the highest reported total in its institution, year and expense type. The cards and annual pages are regenerated from the same files as the explorer. A revised disclosure can change which record appears first. The Haida Gwaii card corrects the spelling of British Columbia. The expanded disclosure retains the published wording.

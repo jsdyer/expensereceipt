@@ -12,10 +12,15 @@ export function endBeforeStart({start, end}) {
   return validDate(start) && validDate(end) && end < start
 }
 
-export function search(rows, {query, org, sort}, orgs) {
+export function search(rows, {query, org, sort, amount = ''}, orgs) {
+  const minimum = Number(amount) * 100
   const words = fold(query.trim()).split(/\s+/).filter(Boolean)
   const matches = rows.filter(row => {
     if (org && row.org !== org) return false
+    if (amount === 'credit' && !(row.cents < 0)) return false
+    if (amount === 'zero' && row.cents !== 0) return false
+    if (amount === 'blank' && row.cents !== null) return false
+    if (minimum > 0 && (row.cents === null || row.cents < minimum)) return false
     if (!words.length) return true
     const text = fold([row.ref, orgs[row.org], row.name, row.role, row.purpose, row.place, row.vendors || ''].join(' '))
     return words.every(word => text.includes(word))

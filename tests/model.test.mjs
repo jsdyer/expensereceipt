@@ -26,3 +26,18 @@ test('flag reversed calendar dates without reordering or inferring missing dates
   }
   assert.equal(endBeforeStart({...dates, start:'2025-13-01'}), false)
 })
+
+test('reported amount choices respect whole-dollar boundaries, blanks and credits', () => {
+  const under = {...rows[0], cents:99999}
+  const match = {...rows[1], cents:100000}
+  const above = {...rows[0], cents:125000}
+  const sample = [...rows,under,match,above]
+  const byAmount = (amount,query='')=>search(sample,{query,amount,sort:'amount'},orgs)
+  assert.deepEqual(byAmount('1000'),[above,match])
+  assert.deepEqual(byAmount('1000','Halifax'),[match])
+  assert.deepEqual(byAmount('zero'),[rows[2]])
+  assert.deepEqual(byAmount('credit'),[rows[0]])
+  assert.deepEqual(byAmount('blank'),[rows[1]])
+  assert.deepEqual(totals(byAmount('blank')),{cents:0,priced:0})
+  assert.equal(byAmount('').length,sample.length)
+})
