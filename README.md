@@ -5,8 +5,10 @@ Search Canadian federal travel and hospitality disclosures by person, role, depa
 <!-- coolcode:guide -->
 Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once.
 
-[Check three nights in Halifax](https://coolcode.ca/expensereceipt/#hotels). June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes.
+Check three nights in Halifax. June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes.
 <!-- /coolcode:guide -->
+
+[Check three nights in Halifax](https://coolcode.ca/expensereceipt/#hotels)
 
 Choose **Total (CAD)** to set an inclusive dollar threshold, isolate credits (negative totals) or distinguish zero from an unreported amount. The receipt shows the count and total of all matching rows, including those beyond the first page. Press Enter in the search box or choose **View records** to jump to the list. Reset search clears all filters.
 
