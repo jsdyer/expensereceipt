@@ -1,3 +1,4 @@
+import {checkTrip} from './hotels.mjs'
 import {endBeforeStart, money, recordURL, search, totals} from './model.mjs?v=ticket'
 const byId = id => document.getElementById(id)
 const kind = byId('kind'), year = byId('year'), org = byId('org'), query = byId('query'), sort = byId('sort')
@@ -52,6 +53,7 @@ function appendPage() {
       })
       disclosure.append(el('strong','Reported trip costs (CAD)'), breakdown,
         el('small','Bars compare positive amounts with the largest item on this disclosure. The published total can differ from the sum of the items.'))
+      if (+row.start?.slice(0,4)>=2011 && +row.start.slice(0,4)<=2026) disclosure.append(checkTrip(row))
     } else {
       line('Vendor', row.vendors)
       line('Attendees', 'Employees ' + (row.attendees[0] || 'unreported') + ' · guests ' + (row.attendees[1] || 'unreported'))

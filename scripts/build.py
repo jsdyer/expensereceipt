@@ -55,7 +55,7 @@ def build(root=ROOT):
         prefix = "../" * depth or "./"
         html = shell.replace("{{title}}", escape(title)).replace("{{description}}", escape(description, quote=True))
         html = html.replace("{{prefix}}", prefix).replace("{{body}}", body).replace("{{sources}}", source_note)
-        html = html.replace("{{script}}", f'<script type="module" src="{prefix}app.mjs?v=ticket"></script>' if app else "")
+        html = html.replace("{{script}}", f'<script type="module" src="{prefix}app.mjs?v=city1"></script>' if app else "")
         page_tool = dict(tool, url=tool["url"] + path, title=title, description=description)
         html = add_search_metadata(html, page_tool, category="ReferenceApplication", datasets=datasets if app else ())
         dest = out / path

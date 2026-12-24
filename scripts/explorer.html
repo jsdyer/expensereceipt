@@ -5,6 +5,28 @@
  </div>
  <p class="intro">Look up a trip or hospitality event. See what it cost and check the original record.</p>
 </div>
+<details id="hotels" class="hotel">
+ <summary><span>Hotel rate calendar</span> <small>Canadian cities · 2011–2026</small></summary>
+ <div class="hotel-body">
+  <div class="h-head"><h2>What’s the federal guide for a night?</h2><a href="#filters">Search expenses ↓</a></div>
+  <p>Pick a city and tap a month. Change the arrival date to see a stay cross a seasonal price change.</p>
+  <div class="h-fields">
+   <label>City and province<select id="h-city"></select></label>
+   <label>Year<select id="h-year"></select></label>
+   <label>First night<input id="h-day" type="date" required></label>
+   <label>Nights<input id="h-nights" type="number" step="1" min="1" max="31" value="3" required></label>
+  </div>
+  <div class="h-trips"><button data-example="Halifax, NS">Halifax in June</button><button data-example="Vancouver, BC">Vancouver in summer</button><button data-example="Yellowknife, NT">Yellowknife in winter</button></div>
+  <div id="h-calendar" role="group" aria-label="Nightly guides in Canadian dollars by month"></div>
+  <div class="h-slip" aria-live="polite"><div><small>Stay guide · CAD</small><strong id="h-sum"></strong><a id="h-link">Link to these nights</a></div><div id="h-bands">Loading rates…</div></div>
+  <p id="h-range"></p>
+  <details><summary>How to read this guide and check a rate</summary>
+   <p>PSPC publishes city limits to guide reasonable lodging costs. These exclude local taxes and service charges. A disclosure can cover several people, cities or nights. Without those details you can’t tell what a room cost or judge compliance.</p>
+   <p>Each dated entry applies up to the next start for that city within that year. Each night uses its own date. Missing cities, conflicting rows and dates outside the table leave the total blank. We use named Canadian locations only. Check the official guide for metropolitan areas and unlisted towns.</p>
+   <p>Public Services and Procurement Canada · <a href="https://open.canada.ca/data/en/dataset/7f5b2c8f-f3e8-47b2-a5b6-0f736f3613eb">City rate limits</a> · <a href="https://rehelv-acrd.tpsgc-pwgsc.gc.ca/lth-crl-eng.aspx?p=1">Official lookup</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Reviewed December 24, 2026. Row numbers count the header and may change in later releases.</p>
+  </details>
+ </div>
+</details>
 <section class="filters" id="filters" aria-label="Filter disclosures">
  <div class="search-panel">
   <div class="panel-head"><h2>Federal expense search</h2><button id="reset" type="button">Reset search</button></div>

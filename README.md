@@ -4,6 +4,8 @@ Search Canadian federal travel and hospitality disclosures by person, role, depa
 
 <!-- coolcode:guide -->
 Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once.
+
+[Check three nights in Halifax](https://coolcode.ca/expensereceipt/#hotels). June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes.
 <!-- /coolcode:guide -->
 
 Choose **Total (CAD)** to set an inclusive dollar threshold, isolate credits (negative totals) or distinguish zero from an unreported amount. The receipt shows the count and total of all matching rows, including those beyond the first page. Press Enter in the search box or choose **View records** to jump to the list. Reset search clears all filters.
@@ -33,3 +35,7 @@ Edit `config.json` to change the inclusive start year or add a saved summary und
 Run `python3 scripts/refresh.py` to download both official files. This needs no credentials. The collector stages the complete validated snapshots, checks identifiers and verifies every saved summary has matching records. Each dataset’s modified date comes from its CSV response, with its catalogue edition as a fallback. The smaller `data/status.json` reports the actual successful check time and included record count. The weekly **Refresh Expense Receipt** Action also accepts manual dispatch. Its separate allowlisted guard tracks the collector.
 
 Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 scripts/build.py`. The build uses the checked-in snapshot without network access. Run `python3 -m http.server 8000 --directory dist` to preview. Install `tests/browser-requirements.txt` and Chromium via Playwright, then run `python3 tests/browser_smoke.py` for mobile and desktop coverage. Push to main with GitHub Pages set to GitHub Actions to deploy.
+
+## Federal hotel guide
+
+The [PSPC rate file](https://open.canada.ca/data/en/dataset/7f5b2c8f-f3e8-47b2-a5b6-0f736f3613eb) supplies a separate, fixed 2011–2026 calendar. Run `python3 scripts/hotels.py path/to/limitestarifhebergeville-accommratelimitcity.csv` with the original CSV. Review changed city spellings, new years and conflicts, adjust the displayed coverage and validation before publishing. This December 24, 2026 snapshot contains named Canadian destinations, CAD only. Records with no city are excluded. An effective rate lasts until the next change in its city and calendar year. Conflicting entries (Saint Paul, AB in 2020 and 2021), missing rates or out-of-range nights suppress a full stay total. No assumption about guest counts, taxes or the actual length of a hotel stay is derived from a disclosure. Opening the guide from a disclosure starts at one night and only preselects an exact location. Inputs stay local until you follow or share a link.

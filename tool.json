@@ -1,14 +1,17 @@
 {
   "id": "expensereceipt",
   "title": "Expense Receipt",
-  "description": "Explore Canadian federal travel and hospitality expenses. Open a trip cost breakdown, see event vendors and attendance, or search by official, destination or department.",
+  "description": "Explore federal travel and hospitality disclosures, compare trip costs and look up nightly hotel guides by city and date.",
   "category": "explorers",
   "tags": [
     "expenses",
     "federal government",
     "travel",
     "hospitality",
-    "disclosures"
+    "disclosures",
+    "hotel rates",
+    "accommodation",
+    "city rate limits"
   ],
   "icon": "receipt-text",
   "url": "/expensereceipt/",
@@ -17,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Treasury Board of Canada Secretariat proactive disclosures of federal travel and hospitality expenses.",
+    "detail": "Treasury Board travel and hospitality disclosures plus a separate 2011–2026 PSPC city rate calendar.",
     "cadence": "Weekly",
     "probes": [
       {
