@@ -15,6 +15,56 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_game(page, url, width, height, shots):
+    page.set_viewport_size({"width": width, "height": height})
+    q = page.locator
+    page.goto(url + "#nights=invermere&view=play")
+    expect(q("#nights-title")).to_contain_text("higher federal hotel limit")
+    expect(q("#nights-picks button")).to_have_text(["2 nights", "3 nights", "A tie"])
+    assert page.evaluate("scrollY === 0 && document.documentElement.scrollWidth <= innerWidth")
+    assert q("#nights-picks").evaluate("el=>el.getBoundingClientRect().bottom <= innerHeight - 44")
+    assert "$408" not in q("#nights").inner_text()
+    page.screenshot(path=str(shots / f"nights-{width}.png"))
+    q("#nights-picks button").nth(1).press("Enter")
+    assert page.url == url + "#nights=invermere&view=answer"
+    expect(q("#nights-result")).to_contain_text("Good try")
+    q("#nights-again").click()
+    q("#nights-picks button").first.click()
+    expect(q("#nights-result")).to_contain_text("Correct! $33")
+    assert q("#nights-shift").evaluate("el=>el.getBoundingClientRect().bottom <= innerHeight - 44")
+    expect(q(".night-card strong")).to_have_text(["$408", "$375"])
+    expect(q("#nights-city option")).to_have_count(285)
+    expect(q("#nights-rows a")).to_have_text(["CSV row 34881", "CSV row 34880"])
+    page.screenshot(path=str(shots / f"nights-reveal-{width}.png"))
+    q("#nights-shift").click()
+    expect(q("#nights-result")).to_contain_text("$204 more for the longer")
+    q("#nights-month").select_option("6")
+    q("#nights-find").click()
+    expect(q("#nights-city")).to_have_value("Sooke, BC")
+    expect(q("#nights-result")).to_contain_text("$3 more for the shorter")
+    q("#nights-city").select_option("Blairmore, AB")
+    q("#nights-month").select_option("6")
+    page.reload()
+    expect(q("#nights-result")).to_contain_text("$12 more for the shorter")
+    q("#nights-again").click()
+    expect(q("#nights-place")).to_contain_text("Blairmore")
+    q("#nights-next").click()
+    expect(q("#nights-place")).to_contain_text("Granby")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(url + "#nights=invermere&view=answer")
+    q(".night-card").first.click()
+    expect(q("#h-sum")).to_have_text("$408")
+    expect(q("#h-city")).to_have_value("Invermere, BC")
+    expect(q("#h-day")).to_have_value("2026-06-01")
+    expect(q("#h-nights")).to_have_value("2")
+    expect(q("#nights")).to_be_hidden()
+    page.goto(url)
+    q(".nights-open").click()
+    expect(q("#nights-picks")).to_be_visible()
+    q("#nights a[href='#filters']").click()
+    expect(q("#status")).to_contain_text("matching records")
+
+
 if __name__ == "__main__":
     shots = ROOT / "browser-checks"
     shots.mkdir(exist_ok=True)
@@ -127,6 +177,8 @@ if __name__ == "__main__":
                 page.click("#reset")
                 expect(page.locator("#amount")).to_have_value("")
                 expect(page.locator("#status")).to_contain_text("matching records")
+                for width, height in [(320, 568), (390, 844), (1280, 900)]:
+                    check_game(page, url, width, height, shots)
                 assert not errors, errors
                 browser.close()
         finally:

@@ -1,4 +1,16 @@
 {
+  "challenge": {
+    "id": "invermere", "year": 2026, "city": "Invermere, BC", "month": 6,
+    "more": [
+      ["Port Hardy, BC", 5],
+      ["Cardigan, PE", 6],
+      ["Calabogie, ON", 6],
+      ["Port Elgin, ON", 10],
+      ["Sooke, BC", 4],
+      ["Blairmore, AB", 6],
+      ["Granby, QC", 7]
+    ]
+  },
   "first_year": 2003,
   "sources": {
     "travel": {

@@ -170,4 +170,21 @@ async function start() {
   more.addEventListener('click', appendPage)
   await load()
 }
-start().catch(() => { status.textContent = 'The disclosure index could not load. Reload to retry, or open a saved expense summary below.' })
+function openExplorer() {
+  start().catch(() => { status.textContent = 'The disclosure index could not load. Reload to retry, or open a saved expense summary below.' })
+}
+// Quiz visitors only need the small inline rate table. Hold off on the
+// much larger annual archive until the search form is coming into view.
+if (byId('nights')?.hidden === false && 'IntersectionObserver' in window && !openFirst) {
+  const filters = byId('filters')
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) begin()
+  }, {rootMargin:'120px'})
+  function begin() {
+    observer.disconnect()
+    filters.removeEventListener('focusin', begin)
+    openExplorer()
+  }
+  filters.addEventListener('focusin', begin)
+  observer.observe(filters)
+} else openExplorer()

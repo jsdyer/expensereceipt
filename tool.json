@@ -1,7 +1,7 @@
 {
   "id": "expensereceipt",
   "title": "Expense Receipt",
-  "description": "Explore federal travel and hospitality disclosures, compare trip costs and look up nightly hotel guides by city and date.",
+  "description": "Compare federal hotel limits for two nights versus three, check a city’s seasonal calendar or look up Canadian travel and hospitality disclosures.",
   "category": "explorers",
   "tags": [
     "expenses",
@@ -11,7 +11,9 @@
     "disclosures",
     "hotel rates",
     "accommodation",
-    "city rate limits"
+    "city rate limits",
+    "Invermere",
+    "hotel challenge"
   ],
   "icon": "receipt-text",
   "url": "/expensereceipt/",

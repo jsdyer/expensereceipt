@@ -1,0 +1,40 @@
+<script id="nights-data" type="application/json">{{nights_data}}</script>
+<section id="nights" hidden aria-labelledby="nights-title">
+ <div class="lodge">
+  <div class="lodge-art" aria-hidden="true"></div>
+  <div class="lodge-desk">
+   <p class="lodge-place" id="nights-place"></p>
+   <h2 id="nights-title" tabindex="-1">Which stay had the higher federal hotel limit?</h2>
+   <div id="nights-result" role="status" aria-atomic="true"></div>
+   <div id="nights-stays"></div>
+   <div id="nights-picks" role="group" aria-labelledby="nights-title">
+    <button>2 nights</button><button>3 nights</button><button>A tie</button>
+   </div>
+   <div id="nights-controls" hidden>
+    <div class="night-switch">
+     <label>City<select id="nights-city"></select></label>
+     <label>Months<select id="nights-month"></select></label>
+    </div>
+    <div class="night-switch">
+     <button id="nights-shift">Next month →</button>
+     <button id="nights-find">Next 2-night win</button>
+    </div>
+    <p id="nights-rarity"></p>
+   </div>
+   <p class="lodge-note">Federal hotel limits in CAD exclude local taxes and service fees. Room prices may differ.</p>
+  </div>
+ </div>
+ <div class="night-tools">
+  <a id="nights-again" hidden>Replay</a>
+  <button id="nights-copy">Copy puzzle</button>
+  <a id="nights-next">Next puzzle →</a>
+ </div>
+ <label id="nights-manual" hidden>Copy this link<input readonly></label>
+ <details id="nights-notes">
+  <summary>Check the rates and source rows</summary>
+  <div id="nights-rows"></div>
+  <p>Compare the first two nights of each new month with the last three nights of the previous month. Both stays must be in the same year and have complete rates. An upset means the shorter stay has the higher total guide. The annual calendar also accepts other dates and lengths.</p>
+  <p>Public Services and Procurement Canada · <a href="https://open.canada.ca/data/en/dataset/7f5b2c8f-f3e8-47b2-a5b6-0f736f3613eb">City rate limits</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Reviewed December 24, 2026. Row numbers include the header.</p>
+ </details>
+ <a href="#hotels">Hotel calendar ↓</a> · <a href="#filters">Search expenses ↓</a>
+</section>

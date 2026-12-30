@@ -50,12 +50,30 @@ def build(root=ROOT):
                    f'{link(next(iter(index["sources"].values()))["license"], "Open Government Licence – Canada")}.</p>')
     shell = (root / "web/index.html").read_text()
 
+    # Put one year of hotel limits in the entry page so a quiz needs no
+    # secondary data fetch. The full calendar keeps its independent lazy load.
+    game = cfg['challenge']
+    year = str(game['year'])
+    rates = json.loads((root / 'web/hotel-rates.json').read_text())[year]
+    cases = [(game['city'], game['month']), *(tuple(pair) for pair in game['more'])]
+    if (not re.fullmatch(r'[a-z]+', game['id']) or len(cases) != len(set(cases))
+            or any(city not in rates or not isinstance(month, int) or not 2 <= month <= 12
+                   for city, month in cases)):
+        raise ValueError('Check the hotel challenge presets')
+    book = json.dumps(dict(game, book={year: rates}), ensure_ascii=False, separators=(',', ':'))
+    challenge = (root / 'scripts/nights.html').read_text().replace(
+        '{{nights_data}}', book.replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'))
+
     def save(path, title, description, body, app=False):
         depth = len([p for p in path.split("/") if p])
         prefix = "../" * depth or "./"
         html = shell.replace("{{title}}", escape(title)).replace("{{description}}", escape(description, quote=True))
         html = html.replace("{{prefix}}", prefix).replace("{{body}}", body).replace("{{sources}}", source_note)
-        html = html.replace("{{script}}", f'<script type="module" src="{prefix}app.mjs?v=city1"></script>' if app else "")
+        scripts = ('<link rel="stylesheet" href="./nights.css"><link rel="modulepreload" href="./nights-model.mjs">'
+                   '<link rel="modulepreload" href="./hotel-model.mjs"><script type="module" src="./nights.mjs"></script>'
+                   '<script type="module" src="./app.mjs?v=nights1"></script>')
+        html = html.replace("{{script}}", scripts if app else "")
+        html = html.replace("{{challenge}}", challenge if app else "")
         page_tool = dict(tool, url=tool["url"] + path, title=title, description=description)
         html = add_search_metadata(html, page_tool, category="ReferenceApplication", datasets=datasets if app else ())
         dest = out / path
@@ -108,6 +126,7 @@ def build(root=ROOT):
     save("results/", "Federal travel and hospitality spending by institution", "Explore federal expense summaries with reported amounts and links to the original disclosures.",
          '<a class="back" href="../">← Expense Receipt</a><h1>Federal expense summaries</h1><p class="intro">See how an institution’s reported expenses add up, then open the disclosures behind the figures.</p>' + cards_html)
     form = (root / "scripts/explorer.html").read_text()
+    form = form.replace("{{nights_id}}", game["id"])
     form = form.replace("{{editions}}", escape(dates))
     form = form.replace("{{examples}}", "".join(examples) or link("./results/", "Browse annual summaries"))
     form = form.replace("{{count}}", f'{status["count"]:,}').replace("{{first_year}}", str(index["first_year"]))

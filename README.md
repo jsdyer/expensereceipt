@@ -5,10 +5,10 @@ Search Canadian federal travel and hospitality disclosures by person, role, depa
 <!-- coolcode:guide -->
 Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once.
 
-Check three nights in Halifax. June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes. For Saint Paul, Alberta, PSPC confirmed the $140 limit for both 2020 and 2021.
+Try two nights against three in Invermere. Change the month or city to see when the shorter stay has a higher federal hotel limit. Check three nights in Halifax. June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes. For Saint Paul, Alberta, PSPC confirmed the $140 limit for both 2020 and 2021.
 <!-- /coolcode:guide -->
 
-[Check three nights in Halifax](https://coolcode.ca/expensereceipt/#hotels)
+[Play the hotel challenge](https://coolcode.ca/expensereceipt/#nights=invermere&view=play) · [Check three nights in Halifax](https://coolcode.ca/expensereceipt/#hotels)
 
 Choose **Total (CAD)** to set an inclusive dollar threshold, isolate credits (negative totals) or distinguish zero from an unreported amount. The receipt shows the count and total of all matching rows, including those beyond the first page. Press Enter in the search box or choose **View records** to jump to the list. Reset search clears all filters.
 
@@ -30,7 +30,17 @@ If the reported end date comes before the start date, the result shows a warning
 
 The browser loads only the selected annual file. Searches, including names, run locally. Query text typed into the form is never transmitted or saved. Opening an official disclosure visits the government website. Each expanded row also offers a link back to that exact disclosure. Opening it sends the public type, year, institution and reference in the URL. Typed searches are not added to that link.
 
+## Two nights or three?
+
+In [Invermere in 2026](https://coolcode.ca/expensereceipt/#nights=invermere&view=answer), June 1 and 2 total $408 at $204 per night. The previous three nights, May 29–31, total $375 at $125 per night. The $33 difference comes from the June 1 increase. See PSPC CSV rows 34881 and 34880 respectively in the December 24 snapshot, counting the header. These federal guides exclude local taxes and service charges. Actual room prices may differ.
+
+Choose **Next puzzle** for eight comparisons. Once you reveal a result, choose a different city and month pair, or tap either total to adjust the stay in the full calendar. The 2026 challenge compares the first two nights of each month with the last three nights of the previous month. It covers 285 cities and 11 boundaries per city, all within the year. Only four of the 3,135 comparisons give the shorter stay a higher total. **Next 2-night win** cycles through them. A missing or conflicting guide prevents comparison unless the conflict was resolved under the Saint Paul rule below.
+
+**Copy puzzle** and **Copy result** use the selected city and month in a URL fragment and leave out expense search text. Opening a full calendar link puts the city, dates and length in the query string. The challenge uses a single year embedded at build time. On a direct challenge visit, the annual expense data loads only as the search form approaches the screen or receives focus in browsers with Intersection Observer.
+
 ## Expand or customize
+
+Edit `challenge.more` in `config.json` to add another pair such as `["Halifax, NS", 7]` (June to July). Use a unique pair, the exact name from the selected year of `web/hotel-rates.json` and a month from 2 to 12. Keep the original `id`, opening place, month and year to preserve published links. The presets only choose the order of the puzzles. All available cities and boundaries remain selectable after a guess. After updating the rate file under **Federal hotel guide**, rebuild, check the comparisons and the number of reversals, then update the tests, example totals and credit date together.
 
 Edit `config.json` to change the inclusive start year or add a saved summary under `presets`. Choose a source kind, year and institution code from `web/data/index.json`, plus a unique lowercase slug and descriptive title. Set `featured` to `true` to show the largest priced disclosure for that selection on the first screen. Add a second preset with the same institution and year but the other expense type to cross-link the summaries. Each nonempty selection produces a permanent result, a link from the directory, and a sitemap entry. All institutions and years remain available in the explorer.
 
