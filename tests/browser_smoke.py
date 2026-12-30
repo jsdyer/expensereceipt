@@ -76,6 +76,14 @@ if __name__ == "__main__":
                 page.fill("#query","private typed search")
                 assert "private" not in page.url
                 page.set_viewport_size({"width":320,"height":800})
+                page.goto(url + "?city=Saint+Paul%2C+AB&arrival=2020-12-31&nights=3#hotels")
+                expect(page.locator("#h-sum")).to_have_text("$420")
+                expect(page.locator("#h-calendar button span:first-child")).to_have_text(["$140"] * 12)
+                expect(page.locator("#h-bands a")).to_have_text(["CSV rows 20858 and 20859", "CSV rows 23448 and 23449"])
+                assert page.locator("#h-bands").inner_text().count("$137") == 1
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.select_option("#h-year","2022")
+                expect(page.locator("#h-bands")).not_to_contain_text("PSPC confirmed")
                 page.goto(url)
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.locator(".example").first.click()

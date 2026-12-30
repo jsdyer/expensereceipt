@@ -56,6 +56,11 @@ function update() {
     if(band.start) p.append(' · From '+band.start+' · ',source)
     ticket.append(p)
   }
+  for (const note of new Set(trip.bands.map(b=>b.clarification).filter(Boolean))) {
+    const p=document.createElement('p')
+    p.textContent=note
+    ticket.append(p)
+  }
   node('range').textContent=city.value+' · '+year.value+' · '+(rates.includes(null)?'Some months have no single rate.':high===low?'Same rate all year.':format(high-low)+' between the lowest and highest nightly guides.')+' Local taxes and service charges excluded. A trip disclosure alone cannot show compliance.'
   share.href='./?'+new URLSearchParams({city:city.value,arrival:iso,nights:nights.value})+'#hotels'
 }
